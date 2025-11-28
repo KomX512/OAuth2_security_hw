@@ -27,9 +27,9 @@ public class SecurityConfig {
     @Bean
     UserDetailsService userAuthentication() {
         UserDetails admin = userBuilder.username("admin").password("admin123").roles("READ", "WRITE", "DELETE").build();
-        UserDetails reader = userBuilder.username("reader").password("reader123").roles("READ").build();
-        UserDetails writer = userBuilder.username("writer").password("writer123").roles("WRITE").build();
-        UserDetails delete = userBuilder.username("delete").password("killer123").roles("DELETE").build();
+        UserDetails reader = userBuilder.username("reader").password("reade123").roles("READ").build();
+        UserDetails writer = userBuilder.username("writer").password("write123").roles("WRITE").build();
+        UserDetails delete = userBuilder.username("delete").password("delete123").roles("DELETE").build();
         UserDetails readwrite = userBuilder.username("readwrite").password("123123123").roles("READ", "WRITE").build();
         UserDetails guest = userBuilder.username("guest").password("guest123").authorities("READ").build();
         return new InMemoryUserDetailsManager(admin, reader, writer, delete, readwrite, guest);
